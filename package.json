@@ -1,0 +1,26 @@
+{
+  "name": "proyecto_panaderia",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.2.1",
+    "dotenv": "^17.2.3",
+    "ejs-mate": "^4.0.0",
+    "express": "^5.2.1",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.18.2",
+    "http": "^0.0.1-security",
+    "multer": "^2.0.2",
+    "mysql2": "^3.15.3",
+    "path": "^0.12.7",
+    "socket.io": "^4.8.1"
+  }
+}

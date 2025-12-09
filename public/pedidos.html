@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Pedidos - La DesEsperanza</title>
+    <link rel="stylesheet" href="pedidoscss.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <h1>Control de Pedidos</h1>
+            </div>
+            <div class="header-actions">
+                <span class="user-greeting" id="nombre-usuario">Cargando...</span>
+                <button class="btn-header" onclick="irAProductos()">Ver Productos</button>
+                <button class="btn-header" onclick="cerrarSesion()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="graficos-section">
+            <h2 class="section-title">Reporte de Ventas</h2>
+            
+            <div class="graficos-grid">
+                <div class="grafico-card">
+                    <h3>Ventas por Clase</h3>
+                    <div class="chart-container">
+                        <canvas id="chartCategorias"></canvas>
+                    </div>
+                    <div class="chart-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total:</span>
+                            <span class="stat-value" id="total-categorias">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grafico-card">
+                    <h3>Estado de Pedidos</h3>
+                    <div class="chart-container">
+                        <canvas id="chartEstados"></canvas>
+                    </div>
+                    <div class="chart-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Pedidos:</span>
+                            <span class="stat-value" id="total-pedidos">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grafico-card grafico-full">
+                    <h3>Populares</h3>
+                    <div class="chart-container">
+                        <canvas id="chartProductos"></canvas>
+                    </div>
+                    <div class="chart-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Productos Vendidos:</span>
+                            <span class="stat-value" id="total-productos">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Desesperados Especiales:</span>
+                            <span class="stat-value" id="total-clientes">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grafico-card grafico-full">
+                    <h3>Última semana</h3>
+                    <div class="chart-container">
+                        <canvas id="chartVentasDiarias"></canvas>
+                    </div>
+                    <div class="chart-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Ingresos:</span>
+                            <span class="stat-value" id="ingresos-semana">$0.00</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Media:</span>
+                            <span class="stat-value" id="promedio-dia">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tabla-container">
+            <div class="tabla-header">
+                <h2>Historial de Pedidos</h2>
+                <p>Atiende pronto los pedidos</p>
+                <p>El pan se enfriaaa!!</p>
+            </div>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Email</th>
+                            <th>Fecha</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-pedidos">
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                <div class="empty-text">Cargando pedidos...</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div id="modal-detalle" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pedido #<span id="numero-pedido"></span></h2>
+                <button class="btn-cerrar" onclick="cerrarModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="info-pedido" id="info-pedido"></div>
+                
+                <div class="productos-header">
+                    <h3>Productos del Pedido</h3>
+                </div>
+                <div id="detalle-productos"></div>
+                
+                <div class="total-pedido-container">
+                    <span class="total-pedido-label">Total del Pedido</span>
+                    <span id="total-pedido">$0.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="pedidos.js"></script>
+</body>
+</html>
